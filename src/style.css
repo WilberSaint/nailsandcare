@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+/* ── Paleta dinámica (se sobreescribe desde JS con el color primario) ── */
+:root {
+  --p-50:     #fdfaf0;
+  --p-100:    #faf3d0;
+  --p-200:    #f4e48a;
+  --p-300:    #ecd05a;
+  --p-400:    #dcc043;
+  --p-500:    #d4af37;
+  --p-600:    #b8962e;
+  --p-700:    #9a7a22;
+  --p-800:    #7c6118;
+  --p-900:    #5e480f;
+  --p-text:   #5e480f;
+  --p-border: #e8e0d0;
+  --p-bg:     #fdfaf0;
+  --p-bgsoft: #faf9f7;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--p-bgsoft);
+  }
+}
+
+/* Helpers de color primario usados en todo el proyecto */
+.bg-primary       { background-color: var(--p-500); }
+.bg-primary-soft  { background-color: var(--p-bg);  }
+.text-primary     { color: var(--p-600); }
+.text-primary-dark{ color: var(--p-900); }
+.text-primary-mid { color: var(--p-700); }
+.text-primary-muted{ color: var(--p-400); }
+.border-primary   { border-color: var(--p-border); }
+.ring-primary     { --tw-ring-color: var(--p-400); }
+
+/* Input base reutilizable */
+.lumi-input {
+  width: 100%;
+  border: 1.5px solid var(--p-border);
+  border-radius: .75rem;
+  padding: .625rem .75rem;
+  font-size: .875rem;
+  background: var(--p-bg);
+  color: var(--p-900);
+  outline: none;
+  transition: border-color .15s;
+}
+.lumi-input:focus { border-color: var(--p-500); }
+
+/* Label reutilizable */
+.lumi-label {
+  display: block;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--p-600);
+  margin-bottom: .25rem;
+}
+
+/* Chip selector */
+.chip {
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 500;
+  border: 1.5px solid;
+  transition: all .15s;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chip-on  { background: var(--p-500); border-color: var(--p-500); color: #fff; }
+.chip-off { background: #fff; border-color: var(--p-border); color: var(--p-700); }
+.chip-off:hover { border-color: var(--p-500); color: var(--p-600); }
+
+/* Botón primario */
+.btn-primary {
+  background: var(--p-500);
+  color: #fff;
+  border: none;
+  border-radius: .75rem;
+  padding: .625rem 1rem;
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+.btn-primary:hover { opacity: .88; }
+.btn-primary:disabled { opacity: .4; cursor: not-allowed; }
+
+/* Botón outline */
+.btn-outline {
+  background: transparent;
+  color: var(--p-700);
+  border: 1.5px solid var(--p-border);
+  border-radius: .75rem;
+  padding: .625rem 1rem;
+  font-size: .875rem;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.btn-outline:hover { border-color: var(--p-500); background: var(--p-bg); }
+
+/* Card base */
+.card {
+  background: #fff;
+  border: 1px solid var(--p-border);
+  border-radius: 1rem;
+}
+
+/* Contador +/- */
+.counter-btn {
+  width: 2rem; height: 2rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--p-border);
+  background: #fff;
+  color: var(--p-600);
+  font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all .15s;
+  flex-shrink: 0;
+}
+.counter-btn:hover { border-color: var(--p-500); background: var(--p-bg); }
+
+.counter-btn-sm {
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--p-border);
+  background: #fff;
+  color: var(--p-600);
+  font-size: .9rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all .15s;
+  flex-shrink: 0;
+}
+.counter-btn-sm:hover { border-color: var(--p-500); background: var(--p-bg); }
+
+/* Badge de estado */
+.badge-pending   { background:#fef9e7; color:#b8962e; }
+.badge-confirmed { background:#f0fdf4; color:#5a9e6a; }
+.badge-done      { background:#eff6ff; color:#4b9fd5; }
+.badge-cancelled { background:#fff1f1; color:#d97070; }
+.badge-sent      { background:#eff6ff; color:#4b9fd5; }
+.badge-accepted  { background:#f0fdf4; color:#5a9e6a; }
+.badge-rejected  { background:#fff1f1; color:#d97070; }
+
+/* Transición de página */
+.fade-enter-active, .fade-leave-active { transition: opacity .15s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
